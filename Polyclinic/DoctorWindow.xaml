@@ -1,0 +1,42 @@
+﻿<Window x:Class="Polyclinic.DoctorWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ведение приёма" Width="1100" Height="750" MinWidth="800" MinHeight="550" Style="{StaticResource WindowStyle}" WindowStartupLocation="CenterScreen">
+<DockPanel>
+<Border DockPanel.Dock="Top" Background="{StaticResource Primary}" Padding="14,8">
+<DockPanel>
+<Button DockPanel.Dock="Right" Content="Выйти" Click="Logout_Click"/>
+<ContentControl DockPanel.Dock="Left" Template="{StaticResource Logo}" VerticalAlignment="Center"/>
+<TextBlock Text="Ведение приёма" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+</DockPanel>
+</Border>
+<Grid Margin="10">
+<Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0"><TextBlock Text="Врач:"/>
+<ComboBox x:Name="DoctorBox" DisplayMemberPath="Title" SelectionChanged="Doctor_Changed"/>
+<TextBlock Text="Пациенты на сегодня:"/>
+<DataGrid x:Name="AppGrid" Height="380" SelectionChanged="App_Selected">
+<DataGrid.Columns>
+<DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="60"/>
+<DataGridTextColumn Header="Пациент" Binding="{Binding Patient.FullName}" Width="*"/>
+<DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="80"/>
+</DataGrid.Columns>
+</DataGrid></StackPanel></ScrollViewer>
+<DockPanel Grid.Column="1"><StackPanel DockPanel.Dock="Top"><TextBlock x:Name="CardText" FontSize="16" FontWeight="Bold" Text="Выберите пациента"/><TextBlock Text="Жалобы:"/>
+<TextBox x:Name="ComplaintsBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+<TextBlock Text="Диагноз:"/>
+<TextBox x:Name="DiagnosisBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+<TextBlock Text="Назначения:"/>
+<TextBox x:Name="PrescriptionBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+<WrapPanel><Button Content="Сохранить" Click="Save_Click" /><Button Content="Завершить приём" Click="Finish_Click" /></WrapPanel><TextBlock Text="История пациента:"/></StackPanel><DataGrid x:Name="HistoryGrid" >
+<DataGrid.Columns>
+<DataGridTextColumn Header="Дата и время" Binding="{Binding Date, StringFormat=dd.MM.yyyy HH:mm}" Width="130"/>
+<DataGridTextColumn Header="Врач" Binding="{Binding Doctor.FullName}" Width="*"/>
+<DataGridTextColumn Header="Жалобы" Binding="{Binding Complaints}" Width="*"/>
+<DataGridTextColumn Header="Диагноз" Binding="{Binding Diagnosis}" Width="*"/>
+<DataGridTextColumn Header="Назначения" Binding="{Binding Prescription}" Width="*"/>
+</DataGrid.Columns>
+</DataGrid></DockPanel>
+</Grid>
+</Grid>
+</DockPanel>
+</Window>

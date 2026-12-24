@@ -1,0 +1,37 @@
+﻿<Window x:Class="Polyclinic.RegistrarWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запись на приём" Width="1100" Height="650" MinWidth="800" MinHeight="550" Style="{StaticResource WindowStyle}" WindowStartupLocation="CenterScreen">
+<DockPanel>
+<Border DockPanel.Dock="Top" Background="{StaticResource Primary}" Padding="14,8">
+<DockPanel>
+<Button DockPanel.Dock="Right" Content="Выйти" Click="Logout_Click"/>
+<ContentControl DockPanel.Dock="Left" Template="{StaticResource Logo}" VerticalAlignment="Center"/>
+<TextBlock Text="Запись на приём" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+</DockPanel>
+</Border>
+<Grid Margin="10">
+<Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0"><TextBlock Text="Поиск пациента по ФИО:"/>
+<TextBox x:Name="SearchBox" TextChanged="Search_Changed"/>
+<TextBlock Text="Пациент:"/>
+<ComboBox x:Name="PatientBox" DisplayMemberPath="Title"/>
+<TextBlock Text="Врач:"/>
+<ComboBox x:Name="DoctorBox" DisplayMemberPath="Title"/>
+<TextBlock Text="Дата:"/>
+<DatePicker x:Name="DateBox"/>
+<TextBlock Text="Время:"/>
+<ComboBox x:Name="TimeBox" />
+<Button Content="Записать" Click="Add_Click" /></StackPanel></ScrollViewer>
+<DockPanel Grid.Column="1"><DataGrid x:Name="AppGrid" >
+<DataGrid.Columns>
+<DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="*"/>
+<DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="70"/>
+<DataGridTextColumn Header="Пациент" Binding="{Binding Patient.FullName}" Width="2*"/>
+<DataGridTextColumn Header="Врач" Binding="{Binding Doctor.FullName}" Width="2*"/>
+<DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*"/>
+</DataGrid.Columns>
+</DataGrid></DockPanel>
+</Grid>
+</Grid>
+</DockPanel>
+</Window>
