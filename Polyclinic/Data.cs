@@ -48,8 +48,8 @@ namespace Polyclinic
 
         public static List<Doctor> Doctors = new List<Doctor>
         {
-            new Doctor { FullName="Егорова Нина Павловна", Speciality="Терапевт", Room="101", Schedule="Пн-Пт 09:00-15:00" },
-            new Doctor { FullName="Никитин Роман Олегович", Speciality="Хирург", Room="205", Schedule="Пн-Пт 09:00-15:00" }
+            new Doctor { FullName="Егорова Нина Павловна", Speciality="Терапевт", Room="101", Schedule="Ежедневно 09:00-15:00" },
+            new Doctor { FullName="Никитин Роман Олегович", Speciality="Хирург", Room="205", Schedule="Ежедневно 09:00-15:00" }
         };
         public static List<Patient> Patients = new List<Patient>
         {

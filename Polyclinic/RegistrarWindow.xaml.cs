@@ -46,9 +46,9 @@ namespace Polyclinic
                 return;
             }
             DateTime date = DateBox.SelectedDate.Value.Date;
-            if (date < DateTime.Today || date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+            if (date < DateTime.Today)
             {
-                MessageBox.Show("Запись возможна только на будние дни, начиная с сегодняшнего");
+                MessageBox.Show("Нельзя записать на прошедшую дату");
                 return;
             }
             if (Data.Appointments.Any(a => a.Date == date && a.Time == time && (a.Doctor == doctor || a.Patient == patient)))
