@@ -32,6 +32,16 @@ namespace Polyclinic
                 : "Выберите пациента";
         }
 
+        private void App_Selected(object sender, SelectionChangedEventArgs e)
+        {
+            var app = AppGrid.SelectedItem as Appointment;
+            CardText.Text = app == null ? "Выберите пациента" : app.Patient.Title;
+            ComplaintsBox.Text = app?.Complaints ?? "";
+            DiagnosisBox.Text = app?.Diagnosis ?? "";
+            PrescriptionBox.Text = app?.Prescription ?? "";
+            ShowHistory(app?.Patient);
+        }
+
         private void ShowHistory(Patient patient)
         {
             HistoryGrid.ItemsSource = Data.History
